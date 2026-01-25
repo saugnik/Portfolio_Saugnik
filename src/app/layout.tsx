@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { SessionProvider } from '@/components/providers/SessionProvider'
-import { LenisProvider } from '@/components/providers/LenisProvider'
+import { Inter } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Portfolio - AI & Web Developer",
-  description: "Full-stack developer specializing in AI, web applications, and modern technologies. Explore my projects and get in touch.",
+  title: "Saugnik Aich - Electrical Engineer & AI/ML Enthusiast",
+  description: "Portfolio of Saugnik Aich - Electrical Engineering student specializing in AI/ML, Robotics, and Autonomous Systems",
+  keywords: ["Saugnik Aich", "Electrical Engineer", "AI", "Machine Learning", "Robotics", "Portfolio"],
+  authors: [{ name: "Saugnik Aich" }],
+  openGraph: {
+    title: "Saugnik Aich - Electrical Engineer & AI/ML Enthusiast",
+    description: "Portfolio showcasing projects in AI/ML, Robotics, and Web Development",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -25,15 +24,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <SessionProvider>
-          <LenisProvider>
-            {children}
-          </LenisProvider>
-        </SessionProvider>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.className} antialiased`}>
+        <Navbar />
+        <main className="pt-16 min-h-screen bg-gray-50">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
