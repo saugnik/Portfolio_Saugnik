@@ -72,17 +72,7 @@ export default function Projects() {
   ];
 
   // Get unique categories from projects
-  /*
-  const categories = ['All', ...Array.from(new Set(projects.map(p => p.category)))];
-  const dynamicFilters = categories.map(category => {
-    const existingFilter = filters.find(f => f.name === category);
-    return existingFilter || {
-      name: category,
-      icon: '💼',
-      color: 'from-gray-500 to-gray-600'
-    };
-  });
-  */
+
 
   const filteredProjects =
     activeFilter === 'All'
@@ -122,8 +112,8 @@ export default function Projects() {
               key={filter.name}
               onClick={() => setActiveFilter(filter.name)}
               className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 active:scale-95 ${activeFilter === filter.name
-                  ? `bg-gradient-to-r ${filter.color} text-white shadow-lg shadow-purple-500/25`
-                  : 'bg-gray-800/60 backdrop-blur-sm text-gray-300 hover:bg-gray-700/60 border border-gray-600/30'
+                ? `bg-gradient-to-r ${filter.color} text-white shadow-lg shadow-purple-500/25`
+                : 'bg-gray-800/60 backdrop-blur-sm text-gray-300 hover:bg-gray-700/60 border border-gray-600/30'
                 }`}
             >
               <span className="mr-2">{filter.icon}</span>

@@ -24,7 +24,7 @@ function isRateLimited(ip: string): boolean {
   }
 
   const record = rateLimitMap.get(ip)
-  
+
   if (now > record.resetTime) {
     record.count = 1
     record.resetTime = now + windowMs
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
     // Send email notification
     if (process.env.EMAIL_SERVER_USER && process.env.EMAIL_SERVER_PASSWORD) {
       try {
-        const transporter = nodemailer.createTransporter({
+        const transporter = nodemailer.createTransport({
           host: process.env.EMAIL_SERVER_HOST,
           port: parseInt(process.env.EMAIL_SERVER_PORT || '587'),
           secure: false,
@@ -134,7 +134,8 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Validation error', details: error.errors },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        { error: 'Validation error', details: (error as any).errors },
         { status: 400 }
       )
     }

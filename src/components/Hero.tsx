@@ -43,7 +43,6 @@ export default function Hero() {
 
   useEffect(() => {
     setMounted(true);
-    setIsVisible(true);
 
     window.addEventListener('mousemove', handleMouseMove);
 

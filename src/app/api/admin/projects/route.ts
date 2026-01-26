@@ -3,6 +3,8 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/db'
 
+
+
 export async function GET() {
   try {
     const session = await getServerSession(authOptions)
@@ -22,7 +24,8 @@ export async function GET() {
       ]
     })
 
-    const projectsWithParsedTechnologies = projects.map(project => ({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const projectsWithParsedTechnologies = projects.map((project: any) => ({
       ...project,
       technologies: JSON.parse(project.technologies)
     }))

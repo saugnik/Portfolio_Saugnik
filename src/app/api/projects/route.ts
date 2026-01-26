@@ -29,7 +29,8 @@ export async function GET() {
       ]
     })
 
-    const projectsWithParsedTechnologies = projects.map(project => ({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const projectsWithParsedTechnologies = projects.map((project: any) => ({
       ...project,
       technologies: JSON.parse(project.technologies)
     }))
@@ -74,18 +75,18 @@ export async function POST(request: NextRequest) {
       technologies: JSON.parse(project.technologies)
     })
   } catch (error) {
-  if (error instanceof z.ZodError) {
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { error: 'Invalid data', details: error.issues }, // <-- use issues
+        { status: 400 }
+      )
+    }
+
+    console.error('Error processing request:', error)
     return NextResponse.json(
-      { error: 'Invalid data', details: error.issues }, // <-- use issues
-      { status: 400 }
+      { error: 'Internal server error' },
+      { status: 500 }
     )
   }
-
-  console.error('Error processing request:', error)
-  return NextResponse.json(
-    { error: 'Internal server error' },
-    { status: 500 }
-  )
-}
 
 }
