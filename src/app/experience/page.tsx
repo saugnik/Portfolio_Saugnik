@@ -162,7 +162,7 @@ export default function ExperiencePage() {
                             Interested in working together?
                         </h3>
                         <p className="text-gray-600 mb-6">
-                            I'm always open to discussing new opportunities and collaborations.
+                            I&apos;m always open to discussing new opportunities and collaborations.
                         </p>
                         <a
                             href="/contact"

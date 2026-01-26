@@ -10,7 +10,6 @@ export default function AboutPage() {
     const [certifications, setCertifications] = useState<Certification[]>([]);
     const [awards, setAwards] = useState<Award[]>([]);
     const [publications, setPublications] = useState<Publication[]>([]);
-    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -27,8 +26,6 @@ export default function AboutPage() {
                 setPublications(pubData);
             } catch (error) {
                 console.error('Error fetching data:', error);
-            } finally {
-                setLoading(false);
             }
         };
 
@@ -45,13 +42,13 @@ export default function AboutPage() {
                     </h1>
                     <div className="prose prose-lg max-w-none">
                         <p className="text-xl text-gray-700 leading-relaxed mb-4">
-                            I'm Saugnik Aich, an Electrical Engineering student at the Institute of Engineering and Management,
+                            I&apos;m Saugnik Aich, an Electrical Engineering student at the Institute of Engineering and Management,
                             Kolkata, with a passion for Artificial Intelligence, Machine Learning, and Robotics.
                         </p>
                         <p className="text-lg text-gray-600 leading-relaxed">
                             My journey in technology has led me to specialize in Large Language Models, Natural Language Processing,
-                            and Autonomous Systems. I've had the privilege of working with cutting-edge technologies at companies
-                            like Storyvord and NexaWings, where I've contributed to AI-driven solutions that make a real impact.
+                            and Autonomous Systems. I&apos;ve had the privilege of working with cutting-edge technologies at companies
+                            like Storyvord and NexaWings, where I&apos;ve contributed to AI-driven solutions that make a real impact.
                         </p>
                     </div>
                 </div>
@@ -204,6 +201,6 @@ export default function AboutPage() {
                     </section>
                 )}
             </div>
-        </div>
+        </div >
     );
 }

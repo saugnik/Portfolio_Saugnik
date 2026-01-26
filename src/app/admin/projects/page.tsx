@@ -3,11 +3,12 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { 
-  FiPlus, 
-  FiEdit3, 
-  FiTrash2, 
-  FiEye, 
+import Image from 'next/image'
+import {
+  FiPlus,
+  FiEdit3,
+  FiTrash2,
+  FiEye,
   FiExternalLink,
   FiGithub,
   FiArrowLeft,
@@ -63,13 +64,13 @@ export default function AdminProjects() {
 
   const deleteProject = async (id: string) => {
     if (!confirm('Are you sure you want to delete this project?')) return
-    
+
     setDeleting(id)
     try {
       const response = await fetch(`/api/admin/projects/${id}`, {
         method: 'DELETE',
       })
-      
+
       if (response.ok) {
         setProjects(projects.filter(p => p.id !== id))
       }
@@ -133,11 +134,12 @@ export default function AdminProjects() {
                 <div key={project.id} className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
                   {/* Project Image */}
                   {project.imageUrl && (
-                    <div className="h-48 bg-gray-700 overflow-hidden">
-                      <img
+                    <div className="h-48 bg-gray-700 relative overflow-hidden">
+                      <Image
                         src={project.imageUrl}
                         alt={project.title}
-                        className="w-full h-full object-cover"
+                        fill
+                        className="object-cover"
                       />
                     </div>
                   )}
@@ -159,11 +161,10 @@ export default function AdminProjects() {
                             Featured
                           </span>
                         )}
-                        <span className={`px-2 py-1 text-xs rounded ${
-                          project.published 
-                            ? 'bg-green-600/20 text-green-300' 
-                            : 'bg-gray-600/20 text-gray-300'
-                        }`}>
+                        <span className={`px-2 py-1 text-xs rounded ${project.published
+                          ? 'bg-green-600/20 text-green-300'
+                          : 'bg-gray-600/20 text-gray-300'
+                          }`}>
                           {project.published ? 'Published' : 'Draft'}
                         </span>
                       </div>

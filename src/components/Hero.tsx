@@ -4,7 +4,6 @@ import React, { useEffect, useState, useCallback } from 'react';
 
 export default function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
   const [currentWord, setCurrentWord] = useState(0);
   const [mounted, setMounted] = useState(false);
 
@@ -45,21 +44,21 @@ export default function Hero() {
   useEffect(() => {
     setMounted(true);
     setIsVisible(true);
-    
+
     window.addEventListener('mousemove', handleMouseMove);
-    
+
     // Word rotation effect
     const interval = setInterval(() => {
       setCurrentWord((prev) => (prev + 1) % words.length);
     }, 3000);
-    
+
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       clearInterval(interval);
     };
   }, [handleMouseMove, words.length]);
 
-  const getParticleShape = (type: number, color: string, size: number) => {
+  const getParticleShape = (type: number, color: string) => {
     const baseClass = `absolute bg-${color}-400/40`;
     switch (type) {
       case 0: return `${baseClass} rounded-full`;
@@ -95,22 +94,22 @@ export default function Hero() {
       {/* Enhanced Multi-layered Background */}
       <div className="absolute inset-0 -z-10">
         {/* Primary gradient layer */}
-        <div 
+        <div
           className="absolute inset-0 animate-pulse"
           style={{
             background: 'radial-gradient(circle at 20% 30%, rgba(29, 78, 216, 0.4) 0%, transparent 60%), radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.4) 0%, transparent 60%), radial-gradient(circle at 40% 90%, rgba(59, 130, 246, 0.3) 0%, transparent 60%)',
             animation: 'backgroundShift 12s ease-in-out infinite'
           }}
         />
-        
+
         {/* Secondary overlay */}
-        <div 
+        <div
           className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-pink-900/20"
           style={{
             animation: 'fadeInOut 8s ease-in-out infinite'
           }}
         />
-        
+
         {/* Animated mesh gradient */}
         <div
           className="absolute inset-0"
@@ -144,7 +143,7 @@ export default function Hero() {
         {particles.map((particle) => (
           <div
             key={particle.id}
-            className={getParticleShape(particle.type, particle.color, particle.size)}
+            className={getParticleShape(particle.type, particle.color)}
             style={{
               left: `${particle.x}%`,
               top: `${particle.y}%`,
@@ -166,7 +165,7 @@ export default function Hero() {
           transition: 'all 0.3s ease-out',
         }}
       >
-        <div 
+        <div
           className="w-96 h-96 rounded-full opacity-50"
           style={{
             background: 'radial-gradient(circle, rgba(59, 130, 246, 0.15), rgba(147, 51, 234, 0.1), transparent)',
@@ -177,8 +176,8 @@ export default function Hero() {
       </div>
 
       {/* Enhanced Grid Pattern */}
-      <div 
-        className="absolute inset-0 opacity-30" 
+      <div
+        className="absolute inset-0 opacity-30"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grid' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 20 0 L 0 0 0 20' fill='none' stroke='%234F46E5' stroke-width='0.5' stroke-opacity='0.3'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23grid)' /%3E%3C/svg%3E")`,
           animation: 'gridPulse 4s ease-in-out infinite'
@@ -186,7 +185,7 @@ export default function Hero() {
       />
 
       {/* Main Content */}
-      <div 
+      <div
         className="max-w-6xl mx-auto px-6 py-32 relative z-20"
         style={{
           transform: `perspective(1000px) rotateX(${mousePosition.y / 100}deg) rotateY(${mousePosition.x / 100}deg)`,
@@ -204,7 +203,7 @@ export default function Hero() {
             <h1 className="text-5xl md:text-8xl font-extrabold tracking-tight mb-8 relative">
               {/* Name with enhanced gradient */}
               <div className="relative inline-block">
-                <span 
+                <span
                   className="bg-gradient-to-r from-white via-blue-200 to-white bg-clip-text text-transparent relative z-10"
                   style={{
                     backgroundSize: '200% 200%',
@@ -213,7 +212,7 @@ export default function Hero() {
                 >
                   Saugnik Aich
                 </span>
-                
+
                 {/* Animated underline */}
                 <div
                   className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"
@@ -223,15 +222,15 @@ export default function Hero() {
                   }}
                 />
               </div>
-              
+
               <br />
-              
+
               {/* Animated role with word rotation */}
               <div className="relative h-20 md:h-24 overflow-hidden">
                 <span className="text-4xl md:text-6xl bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
                   Software{' '}
                 </span>
-                
+
                 <span
                   key={currentWord}
                   className="inline-block text-4xl md:text-6xl bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent font-bold"
@@ -259,7 +258,7 @@ export default function Hero() {
               }}
             >
               Crafting intelligent solutions and seamless digital experiences with{' '}
-              <span 
+              <span
                 className="text-blue-400 font-semibold relative"
                 style={{
                   animation: 'textGlow 2s ease-in-out infinite'
@@ -268,7 +267,7 @@ export default function Hero() {
                 precision
               </span>
               {' '}and{' '}
-              <span 
+              <span
                 className="text-purple-400 font-semibold relative"
                 style={{
                   animation: 'textGlow 2s ease-in-out infinite 1s'
@@ -278,7 +277,7 @@ export default function Hero() {
               </span>
               .
             </p>
-            
+
             {/* Floating accent elements */}
             <div
               className="absolute -top-4 -left-4 w-8 h-8 bg-blue-400/20 rounded-full blur-sm"
@@ -302,8 +301,8 @@ export default function Hero() {
             }}
           >
             {/* Primary CTA Button */}
-            <a 
-              href="#contact" 
+            <a
+              href="#contact"
               className="group relative px-12 py-5 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg rounded-full shadow-2xl overflow-hidden transition-all duration-300 hover:scale-110 hover:-translate-y-2 active:scale-95"
               style={{
                 boxShadow: '0 10px 30px rgba(59, 130, 246, 0.3)',
@@ -320,10 +319,10 @@ export default function Hero() {
                   →
                 </span>
               </span>
-              
+
               {/* Animated background layers */}
               <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-red-500 opacity-0 group-hover:opacity-100 transition-all duration-400 transform group-hover:scale-110 group-hover:rotate-1" />
-              
+
               {/* Shimmer effect */}
               <div
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
@@ -332,10 +331,10 @@ export default function Hero() {
                 }}
               />
             </a>
-            
+
             {/* Secondary Button */}
-            <a 
-              href="#projects" 
+            <a
+              href="#projects"
               className="group relative px-12 py-5 bg-gray-800/80 backdrop-blur-sm border-2 border-gray-600 text-gray-200 font-bold text-lg rounded-full overflow-hidden transition-all duration-300 hover:scale-110 hover:-translate-y-2 hover:border-blue-500 hover:text-blue-400 active:scale-95"
             >
               <span className="relative z-10 flex items-center gap-3">
@@ -349,7 +348,7 @@ export default function Hero() {
                   ⚡
                 </span>
               </span>
-              
+
               {/* Hover background */}
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-110" />
             </a>
@@ -375,7 +374,7 @@ export default function Hero() {
                     animation: 'scrollDot 2.5s ease-in-out infinite'
                   }}
                 />
-                
+
                 {/* Glow effect */}
                 <div
                   className="absolute inset-0 border-2 border-blue-400 rounded-full"
@@ -385,7 +384,7 @@ export default function Hero() {
                 />
               </div>
             </div>
-            
+
             <p
               className="text-sm text-gray-400 font-medium tracking-wider"
               style={{
@@ -394,7 +393,7 @@ export default function Hero() {
             >
               SCROLL DOWN
             </p>
-            
+
             {/* Decorative elements */}
             <div className="absolute -left-8 top-0 w-1 h-1 bg-blue-400 rounded-full opacity-60" />
             <div className="absolute -right-8 top-4 w-1 h-1 bg-purple-400 rounded-full opacity-60" />
@@ -402,7 +401,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      
+
       {/* CSS Animations */}
       <style jsx>{`
         @keyframes fadeInUp {

@@ -16,6 +16,8 @@ const blogPostSchema = z.object({
   readTime: z.number().min(1).max(300).default(5),
 })
 
+import { Prisma } from '@prisma/client'
+
 // GET /api/blog - Get all published blog posts
 export async function GET(request: NextRequest) {
   try {
@@ -27,7 +29,7 @@ export async function GET(request: NextRequest) {
 
     const skip = (page - 1) * limit
 
-    const where: any = { published: true }
+    const where: Prisma.BlogPostWhereInput = { published: true }
 
     if (category) {
       where.category = category

@@ -7,7 +7,7 @@ export default function BlogPage() {
             Blog
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            Coming soon! I'll be sharing insights about AI/ML, Robotics, and Software Development.
+            Coming soon! I&apos;ll be sharing insights about AI/ML, Robotics, and Software Development.
           </p>
           <div className="max-w-md mx-auto bg-gradient-to-br from-blue-50 to-teal-50 rounded-lg p-8">
             <p className="text-gray-700">

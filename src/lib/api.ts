@@ -23,6 +23,7 @@ export interface Experience {
   description: string;
   achievements?: string[];
   technologies: string[];
+  certificate_url?: string;
 }
 
 export interface Education {

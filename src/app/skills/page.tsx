@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react';
 import { api, type Skill } from '@/lib/api';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Code, Cpu, Wrench, Users, Cloud, Zap } from 'lucide-react';
+import { Code, Cpu, Wrench, Users, Zap } from 'lucide-react';
 
-const categoryIcons: Record<string, any> = {
+const categoryIcons: Record<string, React.ElementType> = {
     'AI & ML': Cpu,
     'Robotics & Control': Zap,
     'Programming': Code,
@@ -113,7 +113,7 @@ export default function SkillsPage() {
                                 Always Learning
                             </h3>
                             <p className="text-gray-700 mb-4">
-                                I'm constantly expanding my skill set and staying up-to-date with the latest
+                                I&apos;m constantly expanding my skill set and staying up-to-date with the latest
                                 technologies in AI, ML, and software development.
                             </p>
                             <p className="text-gray-600">
@@ -129,14 +129,14 @@ export default function SkillsPage() {
                                 Collaboration
                             </h3>
                             <p className="text-gray-700 mb-4">
-                                I believe in the power of collaboration and knowledge sharing. I'm always
+                                I believe in the power of collaboration and knowledge sharing. I&apos;m always
                                 open to working on interesting projects and learning from others.
                             </p>
                             <a
                                 href="/contact"
                                 className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
                             >
-                                Let's collaborate →
+                                Let&apos;s collaborate →
                             </a>
                         </CardContent>
                     </Card>

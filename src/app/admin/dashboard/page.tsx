@@ -5,10 +5,10 @@ import { useSession, signOut } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { FiBarChart } from "react-icons/fi";
 import {
-  FiUsers, 
-  FiMail, 
-  FiFolderPlus, 
-  FiEdit3, 
+  FiUsers,
+  FiMail,
+  FiFolderPlus,
+  FiEdit3,
   FiSettings,
   FiLogOut,
   FiEye,
@@ -16,11 +16,20 @@ import {
   FiTrendingUp
 } from 'react-icons/fi'
 
+interface Contact {
+  id: string
+  name: string
+  email: string
+  subject: string
+  createdAt: string
+  status: string
+}
+
 interface Stats {
   totalProjects: number
   totalContacts: number
   totalViews: number
-  recentContacts: any[]
+  recentContacts: Contact[]
 }
 
 export default function AdminDashboard() {
@@ -104,7 +113,7 @@ export default function AdminDashboard() {
                 <FiBarChart className="w-5 h-5" />
                 <span>Dashboard</span>
               </button>
-              
+
               <button
                 onClick={() => router.push('/admin/projects')}
                 className="w-full flex items-center space-x-3 px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-700 rounded-lg transition"
@@ -202,7 +211,7 @@ export default function AdminDashboard() {
                 <h3 className="text-xl font-semibold text-white mb-4">Recent Messages</h3>
                 <div className="space-y-4">
                   {stats.recentContacts.length > 0 ? (
-                    stats.recentContacts.slice(0, 5).map((contact: any) => (
+                    stats.recentContacts.slice(0, 5).map((contact) => (
                       <div key={contact.id} className="flex items-start space-x-3 p-3 bg-gray-700/50 rounded-lg">
                         <div className="flex-1">
                           <p className="text-white font-medium">{contact.name}</p>
@@ -211,11 +220,10 @@ export default function AdminDashboard() {
                             {new Date(contact.createdAt).toLocaleDateString()}
                           </p>
                         </div>
-                        <span className={`px-2 py-1 text-xs rounded ${
-                          contact.status === 'NEW' 
-                            ? 'bg-green-500/20 text-green-300' 
-                            : 'bg-gray-500/20 text-gray-300'
-                        }`}>
+                        <span className={`px-2 py-1 text-xs rounded ${contact.status === 'NEW'
+                          ? 'bg-green-500/20 text-green-300'
+                          : 'bg-gray-500/20 text-gray-300'
+                          }`}>
                           {contact.status}
                         </span>
                       </div>

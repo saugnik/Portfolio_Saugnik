@@ -51,7 +51,7 @@ export default function Contact() {
       } else {
         setSubmitMessage({ type: 'error', text: result.error || 'Something went wrong' })
       }
-    } catch (error) {
+    } catch {
       setSubmitMessage({ type: 'error', text: 'Network error. Please try again.' })
     } finally {
       setIsSubmitting(false)
@@ -83,11 +83,10 @@ export default function Contact() {
             onSubmit={handleSubmit(onSubmit)}
           >
             {submitMessage && (
-              <div className={`mb-4 p-4 rounded-lg ${
-                submitMessage.type === 'success'
+              <div className={`mb-4 p-4 rounded-lg ${submitMessage.type === 'success'
                   ? 'bg-green-500/20 border border-green-500/50 text-green-300'
                   : 'bg-red-500/20 border border-red-500/50 text-red-300'
-              }`}>
+                }`}>
                 {submitMessage.text}
               </div>
             )}

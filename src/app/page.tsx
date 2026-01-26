@@ -35,7 +35,7 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Hi, I'm <span className="text-teal-300">Saugnik Aich</span>
+              Hi, I&apos;m <span className="text-teal-300">Saugnik Aich</span>
             </h1>
             <p className="text-xl md:text-2xl text-blue-100 mb-4">
               Electrical Engineer & AI/ML Enthusiast
@@ -198,10 +198,10 @@ export default function Home() {
       <section className="py-20 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Let's Work Together
+            Let&apos;s Work Together
           </h2>
           <p className="text-xl text-gray-300 mb-8">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+            I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
           </p>
           <Link href="/contact">
             <Button size="lg" className="bg-blue-600 hover:bg-blue-700">

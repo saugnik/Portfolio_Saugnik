@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+
+import Image from 'next/image'
 import { useParams, useRouter } from 'next/navigation'
 import { FiArrowLeft, FiCalendar, FiClock, FiTag, FiLoader } from 'react-icons/fi'
 import { format } from 'date-fns'
@@ -31,46 +33,46 @@ export default function BlogPostPage() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    const fetchPost = async () => {
+      try {
+        setLoading(true)
+        const response = await fetch(`/api/blog/${slug}`)
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            setError('Blog post not found')
+          } else {
+            setError('Failed to load blog post')
+          }
+          return
+        }
+
+        const data = await response.json()
+        setPost(data)
+
+        // Track page view
+        await fetch('/api/analytics/page-view', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            page: `/blog/${slug}`,
+            userAgent: navigator.userAgent,
+            referrer: document.referrer,
+          }),
+        })
+      } catch {
+        setError('Failed to load blog post')
+      } finally {
+        setLoading(false)
+      }
+    }
+
     if (slug) {
       fetchPost()
     }
   }, [slug])
-
-  const fetchPost = async () => {
-    try {
-      setLoading(true)
-      const response = await fetch(`/api/blog/${slug}`)
-      
-      if (!response.ok) {
-        if (response.status === 404) {
-          setError('Blog post not found')
-        } else {
-          setError('Failed to load blog post')
-        }
-        return
-      }
-      
-      const data = await response.json()
-      setPost(data)
-      
-      // Track page view
-      await fetch('/api/analytics/page-view', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          page: `/blog/${slug}`,
-          userAgent: navigator.userAgent,
-          referrer: document.referrer,
-        }),
-      })
-    } catch (err) {
-      setError('Failed to load blog post')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   if (loading) {
     return (
@@ -116,11 +118,12 @@ export default function BlogPostPage() {
       <article className="max-w-4xl mx-auto px-6 py-12">
         {/* Featured Image */}
         {post.imageUrl && (
-          <div className="mb-8 rounded-lg overflow-hidden">
-            <img
+          <div className="mb-8 rounded-lg relative overflow-hidden h-64 md:h-96">
+            <Image
               src={post.imageUrl}
               alt={post.title}
-              className="w-full h-64 md:h-96 object-cover"
+              fill
+              className="object-cover"
             />
           </div>
         )}

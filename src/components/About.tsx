@@ -5,17 +5,15 @@ import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-mo
 
 export default function About() {
   const [hoveredStat, setHoveredStat] = useState<number | null>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
   const [isClient, setIsClient] = useState(false);
-  
+
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const rotateX = useTransform(mouseY, [-100, 100], [5, -5]);
   const rotateY = useTransform(mouseX, [-100, 100], [-5, 5]);
 
   // Generate stable particles for SSR
-  const [particles] = useState(() => 
+  const [particles] = useState(() =>
     Array.from({ length: 20 }, (_, i) => ({
       id: i,
       left: (i * 5.26) % 100, // Deterministic positioning
@@ -26,34 +24,34 @@ export default function About() {
   );
 
   const stats = [
-    { 
-      number: "3+", 
-      label: "Years Learning", 
-      color: "text-blue-600", 
+    {
+      number: "3+",
+      label: "Years Learning",
+      color: "text-blue-600",
       bgColor: "from-blue-500/20 to-blue-600/20",
       description: "Continuously growing and learning new technologies",
       icon: "📚"
     },
-    { 
-      number: "10+", 
-      label: "Projects Built", 
-      color: "text-emerald-600", 
+    {
+      number: "10+",
+      label: "Projects Built",
+      color: "text-emerald-600",
       bgColor: "from-emerald-500/20 to-emerald-600/20",
       description: "From concept to deployment across various domains",
       icon: "🚀"
     },
-    { 
-      number: "100%", 
-      label: "Passion Driven", 
-      color: "text-purple-600", 
+    {
+      number: "100%",
+      label: "Passion Driven",
+      color: "text-purple-600",
       bgColor: "from-purple-500/20 to-purple-600/20",
       description: "Every line of code written with dedication",
       icon: "💜"
     },
-    { 
-      number: "URC", 
-      label: "Team Member", 
-      color: "text-indigo-600", 
+    {
+      number: "URC",
+      label: "Team Member",
+      color: "text-indigo-600",
       bgColor: "from-indigo-500/20 to-indigo-600/20",
       description: "University Rover Challenge team collaboration",
       icon: "🤝"
@@ -69,9 +67,8 @@ export default function About() {
 
   useEffect(() => {
     setIsClient(true);
-    
+
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
       mouseX.set(e.clientX - window.innerWidth / 2);
       mouseY.set(e.clientY - window.innerHeight / 2);
     };
@@ -81,8 +78,8 @@ export default function About() {
   }, [mouseX, mouseY]);
 
   const containerVariants = {
-    hidden: { 
-      opacity: 0 
+    hidden: {
+      opacity: 0
     },
     visible: {
       opacity: 1,
@@ -94,10 +91,10 @@ export default function About() {
   };
 
   const itemVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 50, 
-      rotateX: -90 
+    hidden: {
+      opacity: 0,
+      y: 50,
+      rotateX: -90
     },
     visible: {
       opacity: 1,
@@ -128,12 +125,12 @@ export default function About() {
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           />
         )}
-        
+
         {/* Static background fallback for SSR */}
         {!isClient && (
           <div className="absolute inset-0 bg-gradient-to-br from-blue-900/10 via-purple-900/10 to-pink-900/10" />
         )}
-        
+
         {/* Floating particles */}
         {particles.map((particle) => (
           <motion.div
@@ -158,7 +155,7 @@ export default function About() {
           />
         ))}
       </div>
-      
+
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Enhanced Title */}
         <motion.div
@@ -168,7 +165,7 @@ export default function About() {
           transition={{ duration: 0.8, ease: "backOut" }}
           className="text-center mb-20"
         >
-          <motion.h2 
+          <motion.h2
             className="text-5xl md:text-6xl font-extrabold text-white mb-6"
             animate={isClient ? {
               textShadow: [
@@ -180,7 +177,7 @@ export default function About() {
             transition={{ duration: 3, repeat: Infinity }}
           >
             About{' '}
-            <motion.span 
+            <motion.span
               className="bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent"
               animate={isClient ? {
                 backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
@@ -191,7 +188,7 @@ export default function About() {
               Me
             </motion.span>
           </motion.h2>
-          
+
           {/* Decorative line */}
           <motion.div
             className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto rounded-full"
@@ -216,11 +213,11 @@ export default function About() {
             className="relative"
           >
             {/* Enhanced Avatar */}
-            <motion.div 
+            <motion.div
               variants={itemVariants}
               className="mb-12 relative"
             >
-              <motion.div 
+              <motion.div
                 className="w-40 h-40 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 mx-auto lg:mx-0 mb-8 flex items-center justify-center text-white text-5xl font-bold relative overflow-hidden group cursor-pointer"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 animate={isClient ? {
@@ -230,12 +227,12 @@ export default function About() {
                     '0 0 20px rgba(59, 130, 246, 0.3)',
                   ],
                 } : {}}
-                transition={{ 
+                transition={{
                   boxShadow: { duration: 3, repeat: Infinity },
                   scale: { type: "spring", stiffness: 300 }
                 }}
               >
-                <motion.span 
+                <motion.span
                   className="relative z-10"
                   animate={isClient ? {
                     textShadow: [
@@ -248,7 +245,7 @@ export default function About() {
                 >
                   SA
                 </motion.span>
-                
+
                 {/* Rotating rings */}
                 {isClient && (
                   <>
@@ -270,7 +267,7 @@ export default function About() {
                         ease: "linear",
                       }}
                     />
-                    
+
                     {/* Pulse effect */}
                     <motion.div
                       className="absolute -inset-4 border border-purple-400/30 rounded-full"
@@ -287,7 +284,7 @@ export default function About() {
                 )}
               </motion.div>
             </motion.div>
-            
+
             {/* Enhanced text with typewriter effect */}
             <motion.div variants={itemVariants} className="space-y-6">
               <motion.p
@@ -302,7 +299,7 @@ export default function About() {
                 }}
               >
                 I am{' '}
-                <motion.span 
+                <motion.span
                   className="text-blue-400 font-semibold"
                   animate={isClient ? {
                     color: [
@@ -318,7 +315,7 @@ export default function About() {
                 </motion.span>
                 , a passionate Software Developer & Full Stack Engineer with a focus on creating innovative digital solutions.
                 I specialize in building intelligent systems and seamless user experiences with{' '}
-                <motion.span 
+                <motion.span
                   className="text-purple-400 font-semibold"
                   animate={isClient ? {
                     textShadow: [
@@ -333,7 +330,7 @@ export default function About() {
                 </motion.span>
                 .
               </motion.p>
-              
+
               <motion.p
                 className="text-gray-300 leading-relaxed"
                 animate={isClient ? {
@@ -350,7 +347,7 @@ export default function About() {
                 creating solutions that not only function flawlessly but also deliver exceptional user experiences. My approach combines
                 technical excellence with innovative thinking to build scalable, high-performance applications.
               </motion.p>
-              
+
               <motion.p
                 className="text-gray-300 leading-relaxed"
                 animate={isClient ? {
@@ -367,9 +364,9 @@ export default function About() {
                 and using cutting-edge tools to deliver exceptional solutions. I aim to contribute to the future of digital innovation.
               </motion.p>
             </motion.div>
-            
+
             {/* Skill bars */}
-            <motion.div 
+            <motion.div
               variants={itemVariants}
               className="mt-8 space-y-4"
             >
@@ -385,7 +382,7 @@ export default function About() {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.level}%` }}
                       viewport={{ once: true }}
-                      transition={{ 
+                      transition={{
                         delay: index * 0.2,
                         duration: 1.5,
                         ease: "easeOut"
@@ -424,8 +421,8 @@ export default function About() {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                whileHover={{ 
-                  scale: 1.08, 
+                whileHover={{
+                  scale: 1.08,
                   rotateY: 5,
                   z: 50,
                   boxShadow: '0 20px 40px rgba(59, 130, 246, 0.3)'
@@ -447,7 +444,7 @@ export default function About() {
                     className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100"
                     transition={{ duration: 0.3 }}
                   />
-                  
+
                   {/* Floating icon */}
                   <motion.div
                     className="text-4xl mb-4"
@@ -462,9 +459,9 @@ export default function About() {
                   >
                     {stat.icon}
                   </motion.div>
-                  
+
                   {/* Animated number */}
-                  <motion.div 
+                  <motion.div
                     className={`text-4xl md:text-5xl font-bold ${stat.color} mb-3 relative`}
                     animate={hoveredStat === index && isClient ? {
                       scale: [1, 1.2, 1],
@@ -477,7 +474,7 @@ export default function About() {
                     transition={{ duration: 0.5 }}
                   >
                     {stat.number}
-                    
+
                     {/* Number glow effect */}
                     {isClient && (
                       <motion.div
@@ -493,11 +490,11 @@ export default function About() {
                       />
                     )}
                   </motion.div>
-                  
+
                   <div className="text-gray-300 font-semibold text-lg mb-2">
                     {stat.label}
                   </div>
-                  
+
                   {/* Description on hover */}
                   <AnimatePresence>
                     {hoveredStat === index && (
@@ -512,7 +509,7 @@ export default function About() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                  
+
                   {/* Shimmer effect */}
                   {isClient && (
                     <motion.div
@@ -528,12 +525,12 @@ export default function About() {
                       }}
                     />
                   )}
-                  
+
                   {/* Corner decorations */}
                   <div className="absolute top-2 right-2 w-2 h-2 bg-blue-400 rounded-full opacity-30" />
                   <div className="absolute bottom-2 left-2 w-1 h-1 bg-purple-400 rounded-full opacity-40" />
                 </motion.div>
-                
+
                 {/* Hover particles */}
                 <AnimatePresence>
                   {hoveredStat === index && isClient && (
@@ -542,8 +539,8 @@ export default function About() {
                         <motion.div
                           key={i}
                           className="absolute w-1 h-1 bg-blue-400 rounded-full pointer-events-none"
-                          initial={{ 
-                            opacity: 0, 
+                          initial={{
+                            opacity: 0,
                             scale: 0,
                             x: '50%',
                             y: '50%',

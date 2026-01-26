@@ -26,7 +26,7 @@ export default function ContactPage() {
             await api.submitContact(formData);
             setSubmitted(true);
             setFormData({ name: '', email: '', subject: '', message: '' });
-        } catch (err) {
+        } catch {
             setError('Failed to send message. Please try again or email me directly.');
         } finally {
             setLoading(false);
@@ -49,8 +49,8 @@ export default function ContactPage() {
                         Get in Touch
                     </h1>
                     <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Have a question or want to work together? I'd love to hear from you.
-                        Send me a message and I'll respond as soon as possible.
+                        Have a question or want to work together? I&apos;d love to hear from you.
+                        Send me a message and I&apos;ll respond as soon as possible.
                     </p>
                 </div>
 
@@ -143,7 +143,7 @@ export default function ContactPage() {
                                             Message Sent!
                                         </h3>
                                         <p className="text-gray-600 mb-6">
-                                            Thank you for reaching out. I'll get back to you soon.
+                                            Thank you for reaching out. I&apos;ll get back to you soon.
                                         </p>
                                         <Button onClick={() => setSubmitted(false)} variant="outline">
                                             Send Another Message
