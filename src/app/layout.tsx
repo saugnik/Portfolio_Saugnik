@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   },
 };
 
+import { SessionProvider as Providers } from "@/components/providers/SessionProvider";
+import { LenisProvider } from "@/components/providers/LenisProvider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -26,11 +29,15 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.className} antialiased`}>
-        <Navbar />
-        <main className="pt-16 min-h-screen bg-gray-50">
-          {children}
-        </main>
-        <Footer />
+        <Providers>
+          <LenisProvider>
+            <Navbar />
+            <main className="pt-16 min-h-screen bg-gray-50">
+              {children}
+            </main>
+            <Footer />
+          </LenisProvider>
+        </Providers>
       </body>
     </html>
   );
