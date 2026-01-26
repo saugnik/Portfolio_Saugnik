@@ -13,6 +13,20 @@ from app.models import (
 from app.utils.security import get_password_hash
 from app.config import settings
 
+def update_or_create(db, model, filter_kwargs, update_kwargs):
+    """Update existing record or create new one"""
+    existing = db.query(model).filter_by(**filter_kwargs).first()
+    if existing:
+        for key, value in update_kwargs.items():
+            setattr(existing, key, value)
+        print(f"🔄 Updated {model.__name__}: {update_kwargs.get('title') or update_kwargs.get('company')}")
+        return existing
+    else:
+        new_obj = model(**{**filter_kwargs, **update_kwargs})
+        db.add(new_obj)
+        print(f"✅ Created {model.__name__}: {update_kwargs.get('title') or update_kwargs.get('company')}")
+        return new_obj
+
 
 def seed_database():
     """Seed the database with initial data"""
@@ -111,11 +125,8 @@ def seed_database():
         ]
         
         for proj_data in projects_data:
-            existing = db.query(Project).filter(Project.title == proj_data["title"]).first()
-            if not existing:
-                project = Project(**proj_data)
-                db.add(project)
-                print(f"✅ Added project: {proj_data['title']}")
+            filter_args = {"title": proj_data["title"]}
+            update_or_create(db, Project, filter_args, proj_data)
         
         db.commit()
         
@@ -134,6 +145,7 @@ def seed_database():
                     "Optimized AI workflows for low-latency, scalable production deployment with sub-second responses"
                 ],
                 "technologies": ["Python", "LangChain", "LLMs", "Vector Databases", "FastAPI"],
+                "certificate_url": "https://drive.google.com/file/d/1rF_Hgza7S_iU8vIotT6FdGwdwLDbqbHr/view?usp=sharing",
                 "order": 1
             },
             {
@@ -152,14 +164,9 @@ def seed_database():
         ]
         
         for exp_data in experiences_data:
-            existing = db.query(Experience).filter(
-                Experience.company == exp_data["company"],
-                Experience.title == exp_data["title"]
-            ).first()
-            if not existing:
-                experience = Experience(**exp_data)
-                db.add(experience)
-                print(f"✅ Added experience: {exp_data['title']} at {exp_data['company']}")
+            # Separate filter args (unique identifier) from update args
+            filter_args = {"company": exp_data["company"], "title": exp_data["title"]}
+            update_or_create(db, Experience, filter_args, exp_data)
         
         db.commit()
         
@@ -309,31 +316,56 @@ def seed_database():
                 "title": "Machine Learning: Introduction for Everyone",
                 "issuer": "IBM (Coursera)",
                 "date": "2024",
-                "url": None,
+                "url": "https://drive.google.com/file/d/1483AqU7wMInNSxXvRye8Qk0R6jS0KMeB/view?usp=drive_link",
                 "order": 1
             },
             {
                 "title": "Python for Data Science: Tips, Tricks, & Techniques",
                 "issuer": "LinkedIn Learning",
                 "date": "2024",
-                "url": None,
+                "url": "https://drive.google.com/file/d/1v0g6k_BQSfHndJbiMVSgPAi1uBTOZ6cF/view?usp=drive_link",
                 "order": 2
             },
             {
                 "title": "AI for Autonomous Vehicles and Robotics",
                 "issuer": "University of Michigan (Coursera)",
                 "date": "2024",
-                "url": None,
+                "url": "https://drive.google.com/file/d/1bBPSV7WQfWHphv8TgtG358KCCNA0yGaz/view?usp=drive_link",
                 "order": 3
+            },
+            {
+                "title": "Professional Certificate 4",
+                "issuer": "Certification Provider",
+                "date": "2024",
+                "url": "https://drive.google.com/file/d/1mngxo03_oalOtIDU83DRARsjzervAtUU/view?usp=drive_link",
+                "order": 4
+            },
+            {
+                "title": "Professional Certificate 5",
+                "issuer": "Certification Provider",
+                "date": "2024",
+                "url": "https://drive.google.com/file/d/1-a0KS7iB-W-FzEVzgy95POlKKOoXA9PT/view?usp=drive_link",
+                "order": 5
+            },
+            {
+                "title": "Professional Certificate 6",
+                "issuer": "Certification Provider",
+                "date": "2024",
+                "url": "https://drive.google.com/file/d/1oyhrgFSVsCs7rg7x6PwSdjoUXrga8eVa/view?usp=drive_link",
+                "order": 6
+            },
+            {
+                "title": "Professional Certificate 7",
+                "issuer": "Certification Provider",
+                "date": "2024",
+                "url": "https://drive.google.com/file/d/1hIMUP14_hewea984cHsISErTjXptZlhi/view?usp=drive_link",
+                "order": 7
             }
         ]
         
         for cert_data in certifications_data:
-            existing = db.query(Certification).filter(Certification.title == cert_data["title"]).first()
-            if not existing:
-                certification = Certification(**cert_data)
-                db.add(certification)
-                print(f"✅ Added certification: {cert_data['title']}")
+            filter_args = {"title": cert_data["title"]}
+            update_or_create(db, Certification, filter_args, cert_data)
         
         db.commit()
         
