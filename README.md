@@ -1,4 +1,4 @@
-# 🚀 Saugnik Aich - Portfolio Website
+<img src="docs/banner.png" alt="Portfolio Website: Full-stack portfolio with Next.js and FastAPI." width="100%">
 
 A modern, full-stack portfolio website showcasing projects, experience, skills, and achievements. Built with Next.js 15, FastAPI, and Tailwind CSS v4.
 
